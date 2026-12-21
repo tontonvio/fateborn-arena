@@ -54,6 +54,12 @@ figcaption { margin-top: 8px; color: #CFC3DE; }
 .what { background: var(--stone); }
 .what ul { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .what b { display: block; font: 400 1.6rem/1.15 Bangers, Impact, sans-serif; letter-spacing: .02em; color: var(--gold); margin-bottom: 6px; }
+.join { text-align: center; padding-bottom: 0; }
+.join p { max-width: 34em; margin: 12px auto 24px; }
+.btn { display: inline-block; padding: 18px 28px; font-weight: 800; line-height: 1.1; color: #fff; background: var(--chip); text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - 14px) 100%, 0 100%); }
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(2px); }
+#after { margin-top: 14px; }
 details { border-bottom: 2px solid #3B2C57; padding: 16px 0; }
 summary { font-weight: 800; cursor: pointer; }
 details p { margin-top: 8px; max-width: 65ch; }
@@ -86,6 +92,7 @@ footer { padding: 28px 20px 48px; text-align: center; font-size: .9rem; color: #
       <label class="age"><input id="age" type="checkbox" required> J'ai 15 ans ou plus</label>
       <input class="trap" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p id="message" role="status"></p>
+      <p id="after" hidden><a class="btn" href="https://discord.gg/mr45y8bnc8" target="_blank" rel="noopener">Rejoindre le Discord</a></p>
       <p class="small">Gratuit, sur iPhone uniquement. Ton email sert seulement à t'inviter à la bêta et à te prévenir de la sortie. <a href="#donnees">Tes données</a></p>
     </form>
   </div>
@@ -111,6 +118,12 @@ footer { padding: 28px 20px 48px; text-align: center; font-size: .9rem; color: #
   </div>
 </section>
 
+<section class="wrap join" id="discord">
+  <h2>Rejoins-nous sur Discord</h2>
+  <p>Suis l'avancée du jeu, pose tes questions et parle avec les deux personnes qui le font, en attendant la bêta.</p>
+  <a class="btn" href="https://discord.gg/mr45y8bnc8" target="_blank" rel="noopener">Rejoindre le Discord</a>
+</section>
+
 <section class="wrap faq">
   <h2>Questions</h2>
   <details><summary>Comment je recevrai le jeu ?</summary><p>Par email, avec un lien TestFlight : c'est l'app gratuite d'Apple pour essayer un jeu avant sa sortie. Tu l'installes, tu ouvres le lien et tu joues.</p></details>
@@ -120,7 +133,7 @@ footer { padding: 28px 20px 48px; text-align: center; font-size: .9rem; color: #
   <a class="back" href="#inscription">M'inscrire à la bêta</a>
 </section>
 </main>
-<footer>Fateborn Arena, bêta sur iPhone en janvier 2027</footer>
+<footer>Fateborn Arena, bêta sur iPhone en janvier 2027 · <a href="https://discord.gg/mr45y8bnc8" target="_blank" rel="noopener">Discord</a></footer>
 
 <script>
 // Les deux seuls réglages de la page.
@@ -150,7 +163,8 @@ form.addEventListener("submit", async (event) => {
     const answer = await fetch(FORMULAIRE, { method: "POST", body: new URLSearchParams({ email: email.value.trim(), age: "oui", site: document.getElementById("site").value }) });
     if (!(await answer.json()).ok) throw new Error();
     form.querySelectorAll(".row, label").forEach((part) => { part.hidden = true; part.style.display = "none"; });
-    say("C'est noté ! Ton invitation arrivera par email en janvier.", "good");
+    say("C'est noté ! Ton invitation arrivera par email en janvier. En attendant, viens sur le Discord.", "good");
+    document.getElementById("after").hidden = false;
   } catch {
     say("L'inscription n'est pas passée. Vérifie ta connexion et réessaie.", "bad");
     button.disabled = false; button.textContent = "Je m'inscris";
