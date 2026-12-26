@@ -61,7 +61,9 @@ footer { padding: 28px 20px 48px; text-align: center; font-size: .9rem; color: #
 .hero { position: relative; }
 .hero video { display: block; width: min(100%, 158svh); aspect-ratio: 1280 / 632; margin: 0 auto; background: #1b1030; }
 .screen { position: relative; }
-.screen button { position: absolute; right: 16px; bottom: 16px; width: auto; height: 46px; padding: 0 20px; font-size: 1rem; white-space: nowrap; }
+#sound { position: absolute; right: 14px; bottom: 14px; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; clip-path: none; color: #fff; background: rgba(10, 6, 18, .42); cursor: pointer; }
+#sound:hover { background: rgba(10, 6, 18, .68); }
+#sound[hidden], #sound[aria-pressed="false"] .on, #sound[aria-pressed="true"] .off { display: none; }
 .hero-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px 20px 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 56px; align-items: end; }
 .logo { width: min(100%, 400px); margin-bottom: 14px; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.7rem); color: #fff; margin-bottom: 12px; text-shadow: 0 3px 0 var(--ink); }
@@ -130,7 +132,7 @@ h2 { line-height: 1.25; }
 <body>
 <main>
 <section class="hero" id="inscription">
-  <div class="screen"><video id="loop" muted loop playsinline preload="none" poster="hero.jpg" aria-hidden="true" tabindex="-1"></video><button type="button" id="sound" hidden>Mets le son</button></div>
+  <div class="screen"><video id="loop" muted loop playsinline preload="none" poster="hero.jpg" aria-hidden="true" tabindex="-1"></video><button type="button" id="sound" aria-label="Son" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
   <div class="hero-in">
     <div>
       <img class="logo" src="logo.png" width="1040" height="400" alt="Fateborn Arena">
@@ -287,7 +289,7 @@ sound.addEventListener("click", () => {
   if (!loop.src) loop.src = "hero.mp4";
   loop.muted = !loop.muted;
   if (!loop.muted) loop.currentTime = 0;
-  sound.textContent = loop.muted ? "Mets le son" : "Coupe le son";
+  sound.setAttribute("aria-pressed", !loop.muted);
   run(loop);
 });
 
