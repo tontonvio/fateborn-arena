@@ -32,6 +32,7 @@ button:active { transform: translateY(2px); }
 button[disabled] { opacity: .6; cursor: default; }
 .age { display: flex; gap: 10px; align-items: center; font-weight: 500; font-size: 1rem; }
 .age input { width: 22px; height: 22px; accent-color: var(--gold); flex: none; }
+.when { margin: 4px 0 12px; color: #CFC3DE; }
 .small { font-size: .9rem; color: #CFC3DE; margin-top: 12px; }
 #message { font-weight: 800; margin-top: 12px; }
 #message:empty { display: none; }
@@ -140,7 +141,8 @@ h2 { line-height: 1.25; }
       <p class="lead">Choisis ses cartes, envoie-le dans l'arène et fais-en un champion.</p>
     </div>
     <form id="form" novalidate>
-      <label for="email">Reçois ton invitation à la bêta, en janvier</label>
+      <label for="email">Inscris-toi à la bêta gratuite</label>
+      <p class="when">On t'enverra un email dès qu'elle sera en ligne, courant janvier.</p>
       <div class="row">
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ton@email.fr" required>
         <button type="submit">Je m'inscris</button>
@@ -149,7 +151,7 @@ h2 { line-height: 1.25; }
       <input class="trap" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p id="message" role="status"></p>
       <p id="after" hidden><a class="btn" href="https://discord.gg/mr45y8bnc8" target="_blank" rel="noopener">Rejoindre le Discord</a></p>
-      <p class="small">Gratuit, sur iPhone uniquement. Ton email sert seulement à t'inviter à la bêta et à te prévenir de la sortie. <a href="#donnees">Tes données</a></p>
+      <p class="small">Sur iPhone uniquement. Ton email sert seulement à t'inviter à la bêta et à te prévenir de la sortie. <a href="#donnees">Tes données</a></p>
     </form>
   </div>
 </section>
@@ -230,7 +232,7 @@ h2 { line-height: 1.25; }
 
 <section class="wrap faq">
   <h2>Questions</h2>
-  <details><summary>Comment je recevrai le jeu ?</summary><p>Par email, avec un lien TestFlight : c'est l'app gratuite d'Apple pour essayer un jeu avant sa sortie. Tu l'installes, tu ouvres le lien et tu joues.</p></details>
+  <details><summary>Comment je recevrai le jeu ?</summary><p>On t'enverra un email dès que la bêta sera en ligne, courant janvier, avec un lien TestFlight : c'est l'app gratuite d'Apple pour essayer un jeu avant sa sortie. Tu l'installes, tu ouvres le lien et tu joues.</p></details>
   <details><summary>Et sur Android ?</summary><p>Pas pour l'instant. La bêta se joue uniquement sur iPhone.</p></details>
   <details><summary>Qui fait le jeu ?</summary><p>Une équipe de deux personnes. Tes retours pendant la bêta nous aideront à régler le jeu.</p></details>
   <details id="donnees"><summary>Que faites-vous de mon email ?</summary><p>Nous le gardons dans un tableau Google privé, pour t'inviter à la bêta et te prévenir de la sortie. Il n'est ni vendu, ni donné à d'autres. Il est effacé au plus tard un an après la sortie du jeu.</p><p>Pour le faire effacer avant, le consulter ou le corriger, écris à <span id="contact">l'adresse de contact</span>. Tu peux aussi saisir la CNIL.</p></details>
@@ -266,8 +268,8 @@ form.addEventListener("submit", async (event) => {
   try {
     const answer = await fetch(FORMULAIRE, { method: "POST", body: new URLSearchParams({ email: email.value.trim(), age: "oui", site: document.getElementById("site").value }) });
     if (!(await answer.json()).ok) throw new Error();
-    form.querySelectorAll(".row, label").forEach((part) => { part.hidden = true; part.style.display = "none"; });
-    say("C'est noté ! Ton invitation arrivera par email en janvier. En attendant, viens sur le Discord.", "good");
+    form.querySelectorAll(".row, .when, label").forEach((part) => { part.hidden = true; part.style.display = "none"; });
+    say("C'est noté ! On t'enverra un email dès que la bêta sera en ligne, courant janvier. En attendant, viens sur le Discord.", "good");
     document.getElementById("after").hidden = false;
   } catch {
     say("L'inscription n'est pas passée. Vérifie ta connexion et réessaie.", "bad");
