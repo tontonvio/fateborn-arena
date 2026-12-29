@@ -130,18 +130,122 @@ h2 { line-height: 1.25; }
   input[type=email] { flex: none; width: 100%; }
   .nets .btn { padding: 16px 20px; }
 }
+
+/* Ces pièces ne servent qu'à la version ordinateur. */
+.ticket, .stub, .wide, .shots figcaption, .see, #close { display: none; }
+
+/* Sur ordinateur : une affiche de combat, et l'inscription en billet d'entrée.
+   Rien ici ne touche au téléphone ni à la tablette. */
+@media (min-width: 1000px) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  main > section { grid-column: 1 / -1; width: 100%; }
+  .wrap { max-width: 1560px; padding: 72px 48px; }
+
+  .hero { --tall: min(100svh, 1100px); min-height: var(--tall); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  /* Le film joue en fond, muet et assombri ; il s'éclaire un peu avec le son. */
+  .hero:not(.film) .screen { position: absolute; inset: 0; }
+  .hero:not(.film) video { position: absolute; z-index: -2; width: 100%; height: calc(100% - 150px); aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; transition: filter .8s; }
+  .hero:not(.film):has(#pause.playing) video { filter: brightness(.5); }
+  .hero:not(.film):has(#pause.playing):has(#sound[aria-pressed=true]) video { filter: brightness(.75); }
+  .hero:not(.film) :is(#pause, #sound) { top: 32px; bottom: auto; background: #0a0612b8; }
+  .hero:not(.film) #sound { right: 210px; }
+  .hero:not(.film) #pause { right: 266px; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(#0a061200 45%, #0A0612 84%); }
+
+  /* Le logo, puis le billet : slogan, inscription, talon. */
+  .hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 190px; grid-template-rows: auto auto 1fr; gap: 0; align-items: start; width: calc(100% - 64px); padding: 0 0 clamp(16px, 4svh, 44px); }
+  .hero-in > div { display: contents; }
+  .logo { grid-area: 1 / 1 / 2 / -1; width: clamp(380px, calc(var(--tall) * .72), 760px); margin: 0 auto clamp(14px, 3svh, 30px); }
+  .ticket { display: block; grid-area: 2 / 1 / 4 / -1; align-self: stretch; z-index: -1; background: var(--gold);
+    -webkit-mask: radial-gradient(circle 15px at calc(100% - 190px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at calc(100% - 190px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 15px at calc(100% - 190px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at calc(100% - 190px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+  h1 { grid-area: 2 / 1; margin: 0; padding: 24px 28px 8px; font: 700 1.6rem/1.2 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-spacing: 0; color: var(--ink); text-shadow: none; }
+  .lead { grid-area: 3 / 1; max-width: none; margin: 0; padding: 0 28px 24px; font-size: 1rem; color: var(--ink); }
+  .stub { display: grid; place-content: center; grid-area: 2 / 3 / 4 / 4; align-self: stretch; margin: 15px 0; border-left: 3px dashed #0a061280; font: 400 1.35rem/1.1 Bangers, Impact, sans-serif; letter-spacing: .02em; text-align: center; color: var(--ink); }
+  .stub b { display: block; font-size: 2.7rem; font-weight: 400; }
+  .when, .narrow { display: none; }
+  .wide { display: inline; }
+  .whole { white-space: nowrap; }
+
+  form { grid-area: 2 / 2 / 4 / 3; padding: 24px 28px; color: var(--ink); background: none; border: 0; clip-path: none; }
+  form > label[for=email] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  form .row { margin: 0 0 10px; }
+  form input[type=email] { height: 48px; background: #fff; }
+  form button { height: 48px; padding: 0 24px; color: #fff; background: var(--ink); white-space: nowrap; }
+  form button:hover { filter: none; background: #2D1F47; }
+  form .small { margin-top: 8px; font-size: .84rem; color: inherit; }
+  form a:not(.btn) { color: inherit; }
+  form :focus-visible { outline-color: var(--ink); }
+  #message { margin-top: 8px; }
+  #message.bad { color: #8E1222; }
+  #message.good { margin-top: 0; font-size: 1.05rem; color: inherit; }
+
+  .see { display: inline-flex; align-items: center; justify-content: center; width: 168px; gap: 10px; position: absolute; top: 32px; right: 32px; height: 46px; padding: 0 20px; color: #fff; background: #0a0612b8; clip-path: none; }
+  .see svg { width: 18px; }
+
+  /* Le film s'ouvre en entier par-dessus la page. */
+  .hero.film { z-index: 10; overflow: visible; }
+  .film .screen { position: fixed; inset: 0; z-index: 2; width: min(94vw, 176svh); height: fit-content; margin: auto; box-shadow: 0 0 0 100vmax #0a0612eb; }
+  .film video { width: 100%; }
+  .film #close { display: grid; place-items: center; position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; padding: 0; border-radius: 50%; clip-path: none; color: #fff; background: #0a0612b8; }
+}
+@media (min-width: 1000px) {
+  /* Les médailles à droite de l'image : on voit l'éveil changer en cliquant. */
+  .wake .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto auto 1fr; column-gap: 40px; }
+  .wake h2, .wake .say { grid-column: 1 / -1; }
+  .stage { grid-area: 3 / 1 / 5 / 2; align-self: start; }
+  .told { grid-area: 3 / 2; display: block; min-height: 3.9rem; margin-top: 28px; }
+  .told b { font-size: 1.8rem; }
+  .medals { grid-area: 4 / 2; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; align-content: start; margin-top: 8px; }
+  .medals img { width: 84px; margin: 0 auto; }
+
+  .shots { grid-template-columns: repeat(4, 1fr); }
+  .shots figure { grid-column: span 1; aspect-ratio: 16 / 10; }
+  .shots figure.big { grid-area: span 2 / span 2; aspect-ratio: auto; }
+  .shots img, .shots .big img { position: absolute; inset: 0; aspect-ratio: auto; }
+
+  .shots figcaption { display: block; position: absolute; left: 16px; bottom: 10px; font: 400 1.5rem/1.1 Bangers, Impact, sans-serif; letter-spacing: .02em; color: #fff; text-shadow: 0 2px 0 var(--ink), 0 0 10px var(--ink), 0 0 10px var(--ink); }
+  .shots .big figcaption { left: 22px; bottom: 16px; font-size: 2.4rem; }
+
+  /* Le canard, le panneau stop et le poisson tiennent la vedette. */
+  .rack { grid-template-columns: repeat(7, 1fr); grid-auto-flow: dense; gap: 14px 20px; }
+  .duck { grid-area: 1 / 2 / 3 / 4; }
+  .stop { grid-area: 2 / 4 / 4 / 6; }
+  .fish { grid-area: 1 / 6 / 3 / 8; }
+  .duck, .stop, .fish { place-self: center; width: 76%; }
+
+  main > .join, main > .faq { max-width: 780px; padding: 72px 48px; }
+  main > .join { grid-column: 1; margin-right: 0; text-align: left; }
+  main > .faq { grid-column: 2; margin-left: 0; }
+  .join p { margin-left: 0; }
+  .nets { justify-content: flex-start; gap: 8px 28px; margin-top: 22px; }
+  .nets .btn { padding: 6px 0; color: var(--cream); background: none; clip-path: none; }
+  .nets .btn:hover { text-decoration: underline; }
+  .back { padding: 20px 32px; font-size: 1.2rem; line-height: 1.1; color: var(--ink); background: var(--gold); text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - 14px) 100%, 0 100%); }
+  .back:hover { background: #FFDD7A; }
+  .back:focus-visible { outline-color: var(--ink); outline-offset: -6px; }
+}
+/* Petit portable : les éveils tiennent à l'écran. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .wake .wrap { padding-block: 32px; }
+  .told { min-height: 0; }
+  .medals { gap: 2px 14px; }
+  .medals img { width: 68px; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
 <section class="hero" id="inscription">
-  <div class="screen"><video id="loop" muted loop playsinline preload="none" poster="hero.jpg" aria-hidden="true" tabindex="-1"></video><button type="button" id="pause" aria-label="Lire la vidéo" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path class="halt" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="go" d="M8 5v14l11-7z"/></svg></button><button type="button" id="sound" aria-label="Son" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+  <div class="screen"><video id="loop" muted loop playsinline preload="none" poster="hero.jpg" aria-hidden="true" tabindex="-1"></video><button type="button" id="close" aria-label="Fermer le film"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button type="button" id="pause" aria-label="Lire la vidéo" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path class="halt" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="go" d="M8 5v14l11-7z"/></svg></button><button type="button" id="sound" aria-label="Son" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+  <button type="button" class="see" id="see"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Voir le film</button>
   <div class="hero-in">
+    <i class="ticket" aria-hidden="true"></i>
     <div>
       <img class="logo" src="logo.png" width="1040" height="400" alt="Fateborn Arena">
-      <h1>Influence le destin<br>de ton combattant.</h1>
-      <p class="lead">Choisis ses cartes, envoie-le dans l'arène et fais-en un champion.</p>
+      <h1>Influence le destin <br>de ton combattant.</h1>
+      <p class="lead">Choisis ses cartes, envoie-le dans l'arène et <span class="whole">fais-en</span> un champion.</p>
     </div>
     <form id="form" novalidate>
       <label for="email">Inscris-toi à la bêta gratuite</label>
@@ -156,13 +260,14 @@ h2 { line-height: 1.25; }
       <p id="after" hidden><a class="btn" href="https://discord.gg/mr45y8bnc8" target="_blank" rel="noopener">Rejoindre le Discord</a></p>
       <p class="small">Sur iPhone uniquement. Ton email sert seulement à t'inviter à la bêta et à te prévenir de la sortie. <a href="#donnees">Tes données</a></p>
     </form>
+    <p class="stub">Bêta gratuite <b>Janvier</b> 2027</p>
   </div>
 </section>
 
 <section class="wake" id="wake" style="--hue:#D3203C">
   <div class="wrap">
-    <h2>Éveille ton combattant pour libérer toute sa puissance</h2>
-    <p class="say">Dix éveils à découvrir.</p>
+    <h2><span class="narrow">Éveille ton combattant pour libérer toute sa puissance</span><span class="wide">Dix éveils. Lequel sera le tien ?</span></h2>
+    <p class="say narrow">Dix éveils à découvrir.</p>
     <div class="stage"><img id="wakeShot" src="eveil-innerDemon.jpg" width="1280" height="640" alt="Démon Intérieur, dans le jeu" loading="lazy"><video id="wakeClip" muted loop playsinline preload="none" hidden aria-hidden="true" tabindex="-1"></video></div>
     <div class="told" aria-live="polite"><b id="wakeName">Démon Intérieur</b></div>
     <ul class="medals">
@@ -183,11 +288,11 @@ h2 { line-height: 1.25; }
 <section class="wrap">
   <h2>Plus d'une centaine de compétences</h2>
   <div class="shots">
-    <figure class="big"><img src="sort-dragonImpact.jpg" width="1600" height="737" alt="Impact du Dragon, dans le jeu" loading="lazy"></figure>
-    <figure><img src="sort-meteor.jpg" width="1600" height="737" alt="Météore, dans le jeu" loading="lazy"></figure>
-    <figure><img src="sort-tsunami.jpg" width="1600" height="737" alt="Tsunami, dans le jeu" loading="lazy"></figure>
-    <figure><img src="sort-tornado.jpg" width="1600" height="737" alt="Tornade, dans le jeu" loading="lazy"></figure>
-    <figure><img src="sort-avalanche.jpg" width="1600" height="737" alt="Avalanche, dans le jeu" loading="lazy"></figure>
+    <figure class="big"><img src="sort-dragonImpact.jpg" width="1600" height="737" alt="Impact du Dragon, dans le jeu" loading="lazy"><figcaption>Impact du Dragon</figcaption></figure>
+    <figure><img src="sort-meteor.jpg" width="1600" height="737" alt="Météore, dans le jeu" loading="lazy"><figcaption>Météore</figcaption></figure>
+    <figure><img src="sort-tsunami.jpg" width="1600" height="737" alt="Tsunami, dans le jeu" loading="lazy"><figcaption>Tsunami</figcaption></figure>
+    <figure><img src="sort-tornado.jpg" width="1600" height="737" alt="Tornade, dans le jeu" loading="lazy"><figcaption>Tornade</figcaption></figure>
+    <figure><img src="sort-avalanche.jpg" width="1600" height="737" alt="Avalanche, dans le jeu" loading="lazy"><figcaption>Avalanche</figcaption></figure>
   </div>
 </section>
 
@@ -198,14 +303,14 @@ h2 { line-height: 1.25; }
       <li style="--tilt:8deg"><img src="arme-flameSword.webp" width="360" height="360" alt="Une épée de feu" loading="lazy"></li>
       <li style="--tilt:-8deg"><img src="arme-warAxe.webp" width="360" height="360" alt="Une hache" loading="lazy"></li>
       <li style="--tilt:6deg"><img src="arme-bow.webp" width="360" height="360" alt="Un arc" loading="lazy"></li>
-      <li style="--tilt:-10deg"><img src="arme-nuclearDuck.webp" width="360" height="360" alt="Un canard nucléaire" loading="lazy"></li>
+      <li class="duck" style="--tilt:-10deg"><img src="arme-nuclearDuck.webp" width="360" height="360" alt="Un canard nucléaire" loading="lazy"></li>
       <li style="--tilt:7deg"><img src="arme-claymore.webp" width="360" height="360" alt="Une grande épée" loading="lazy"></li>
       <li style="--tilt:-6deg"><img src="arme-gravediggerScythe.webp" width="360" height="360" alt="Une faux" loading="lazy"></li>
       <li style="--tilt:-8deg"><img src="arme-thunderHammer.webp" width="360" height="360" alt="Un marteau" loading="lazy"></li>
-      <li style="--tilt:8deg"><img src="arme-stopSign.webp" width="360" height="360" alt="Un panneau stop" loading="lazy"></li>
+      <li class="stop" style="--tilt:8deg"><img src="arme-stopSign.webp" width="360" height="360" alt="Un panneau stop" loading="lazy"></li>
       <li style="--tilt:-7deg"><img src="arme-iceSword.webp" width="360" height="360" alt="Une épée de glace" loading="lazy"></li>
       <li style="--tilt:9deg"><img src="arme-trident.webp" width="360" height="360" alt="Un trident" loading="lazy"></li>
-      <li style="--tilt:-9deg"><img src="arme-giantFish.webp" width="360" height="360" alt="Un poisson" loading="lazy"></li>
+      <li class="fish" style="--tilt:-9deg"><img src="arme-giantFish.webp" width="360" height="360" alt="Un poisson" loading="lazy"></li>
       <li style="--tilt:7deg"><img src="arme-bloodyAxe.webp" width="360" height="360" alt="Une double hache" loading="lazy"></li>
     </ul>
   </div>
@@ -294,7 +399,7 @@ sound.hidden = false;
 sound.addEventListener("click", () => {
   if (!loop.src) loop.src = "hero.mp4";
   loop.muted = !loop.muted;
-  if (!loop.muted) { loop.currentTime = 0; held = false; }
+  if (!loop.muted) { if (!inBack()) loop.currentTime = 0; held = false; }
   sound.setAttribute("aria-pressed", !loop.muted);
   if (!held) run(loop);
 });
@@ -310,6 +415,37 @@ pause.addEventListener("click", () => {
   pause.classList.toggle("playing", !loop.paused);
   pause.setAttribute("aria-label", loop.paused ? "Lire la vidéo" : "Mettre la vidéo en pause");
 }));
+
+// Sur ordinateur, le film s'ouvre aussi en grand, avec le son, depuis le début ;
+// une fois fermé, il reprend en fond, muet.
+const hero = document.getElementById("inscription"), see = document.getElementById("see"), wide = matchMedia("(min-width: 1000px)");
+const behind = document.querySelectorAll(".hero-in, #see, main > section:not(.hero), footer");
+// En fond, seul le duel tourne : ailleurs, les textes du film passent sous le logo.
+// Il commence sur l'image de l'affiche (hero.jpg). Temps en secondes.
+const DUEL = { from: 21.5, to: 35.7, poster: 27.5 };
+const inBack = () => wide.matches && !hero.classList.contains("film");
+loop.addEventListener("loadedmetadata", () => { if (inBack()) loop.currentTime = DUEL.poster; });
+loop.addEventListener("timeupdate", () => {
+  if (inBack() && !loop.seeking && (loop.currentTime < DUEL.from - .1 || loop.currentTime > DUEL.to)) loop.currentTime = DUEL.from;
+});
+const showFilm = (open) => {
+  if (hero.classList.contains("film") === open) return;
+  hero.classList.toggle("film", open);
+  behind.forEach((part) => { part.inert = open; });
+  loop.muted = !open;
+  sound.setAttribute("aria-pressed", open);
+  held = false;
+  if (!open) { loop.currentTime = DUEL.poster; if (still) loop.pause(); else run(loop); see.focus({ preventScroll: true }); return; }
+  if (!loop.src) loop.src = "hero.mp4";
+  loop.currentTime = 0;
+  run(loop);
+  document.getElementById("close").focus({ preventScroll: true });
+};
+see.addEventListener("click", (event) => { event.stopPropagation(); showFilm(true); });
+document.getElementById("close").addEventListener("click", () => showFilm(false));
+document.addEventListener("click", (event) => { if (!event.target.closest(".screen")) showFilm(false); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") showFilm(false); });
+wide.addEventListener("change", () => showFilm(false));
 
 const wake = document.getElementById("wake"), shot = document.getElementById("wakeShot"), clip = document.getElementById("wakeClip");
 const medals = [...document.querySelectorAll(".medals button")];
